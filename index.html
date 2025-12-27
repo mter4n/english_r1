@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Vocabulary in Context - Interactive Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F7F5F2;
+            --bg-secondary: #EDEAE5;
+            --bg-card: #FFFFFF;
+            --bg-accent: #E8F4F2;
+            --text-primary: #1A2E35;
+            --text-secondary: #4A5D64;
+            --text-muted: #7A8B91;
+            --accent-teal: #2A9D8F;
+            --accent-teal-light: #40B4A6;
+            --accent-coral: #E76F51;
+            --accent-gold: #E9C46A;
+            --accent-navy: #264653;
+            --border-color: #D4D0C8;
+            --shadow-sm: 0 2px 8px rgba(26, 46, 53, 0.06);
+            --shadow-md: 0 4px 16px rgba(26, 46, 53, 0.1);
+            --shadow-lg: 0 8px 32px rgba(26, 46, 53, 0.12);
+            --gradient-teal: linear-gradient(135deg, #2A9D8F 0%, #40B4A6 100%);
+            --gradient-coral: linear-gradient(135deg, #E76F51 0%, #F4A261 100%);
+            --gradient-navy: linear-gradient(135deg, #264653 0%, #2A9D8F 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0F1A1C;
+            --bg-secondary: #162225;
+            --bg-card: #1E2D31;
+            --bg-accent: #1A3331;
+            --text-primary: #F0F4F5;
+            --text-secondary: #B8C5C9;
+            --text-muted: #6B7D82;
+            --accent-teal: #40B4A6;
+            --accent-teal-light: #5CCABC;
+            --accent-coral: #F4A261;
+            --accent-gold: #E9C46A;
+            --accent-navy: #40B4A6;
+            --border-color: #2A3D42;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+        }
+
+        /* Geometric background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(30deg, var(--accent-teal) 12%, transparent 12.5%, transparent 87%, var(--accent-teal) 87.5%, var(--accent-teal)),
+                linear-gradient(150deg, var(--accent-teal) 12%, transparent 12.5%, transparent 87%, var(--accent-teal) 87.5%, var(--accent-teal)),
+                linear-gradient(30deg, var(--accent-teal) 12%, transparent 12.5%, transparent 87%, var(--accent-teal) 87.5%, var(--accent-teal)),
+                linear-gradient(150deg, var(--accent-teal) 12%, transparent 12.5%, transparent 87%, var(--accent-teal) 87.5%, var(--accent-teal));
+            background-size: 80px 140px;
+            background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.875rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-teal);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            color: var(--accent-teal);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .score-display .icon {
+            color: var(--accent-gold);
+        }
+
+        .theme-toggle {
+            width: 52px;
+            height: 28px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::before {
+            content: '🌙';
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        .theme-toggle::after {
+            content: '☀️';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        .theme-toggle .knob {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        [data-theme="dark"] .theme-toggle .knob {
+            left: 26px;
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: 90px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-teal);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .hero h1 span {
+            color: var(--accent-teal);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Category Navigation */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-btn {
+            padding: 0.6rem 1.25rem;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .category-btn:hover {
+            background: var(--bg-accent);
+            color: var(--accent-teal);
+        }
+
+        .category-btn.active {
+            background: var(--gradient-teal);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Section */
+        .section {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-teal);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+
+        .section-icon.coral {
+            background: var(--gradient-coral);
+        }
+
+        .section-icon.navy {
+            background: var(--gradient-navy);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: var(--bg-accent);
+            border-left: 4px solid var(--accent-teal);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+        }
+
+        .info-box strong {
+            color: var(--accent-teal);
+        }
+
+        /* Exercise Card */
+        .exercise-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .exercise-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-teal);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .exercise-text .highlight {
+            background: linear-gradient(120deg, rgba(42, 157, 143, 0.2) 0%, rgba(42, 157, 143, 0.3) 100%);
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--accent-navy);
+            border-bottom: 2px solid var(--accent-teal);
+        }
+
+        [data-theme="dark"] .exercise-text .highlight {
+            color: var(--accent-teal-light);
+        }
+
+        /* Answer Input */
+        .answer-input-wrapper {
+            margin-bottom: 1rem;
+        }
+
+        .answer-input-wrapper label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+            background: var(--bg-card);
+        }
+
+        .answer-input.correct {
+            border-color: var(--accent-teal);
+            background: rgba(42, 157, 143, 0.1);
+        }
+
+        .answer-input.incorrect {
+            border-color: var(--accent-coral);
+            background: rgba(231, 111, 81, 0.1);
+        }
+
+        /* Multiple Choice */
+        .mc-options {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .mc-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mc-option:hover {
+            border-color: var(--accent-teal);
+            background: var(--bg-card);
+        }
+
+        .mc-option.selected {
+            border-color: var(--accent-teal);
+            background: var(--bg-accent);
+        }
+
+        .mc-option.correct {
+            border-color: var(--accent-teal);
+            background: rgba(42, 157, 143, 0.15);
+        }
+
+        .mc-option.incorrect {
+            border-color: var(--accent-coral);
+            background: rgba(231, 111, 81, 0.15);
+        }
+
+        .mc-option.disabled {
+            pointer-events: none;
+        }
+
+        .mc-letter {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .mc-option.selected .mc-letter {
+            background: var(--accent-teal);
+            border-color: var(--accent-teal);
+            color: white;
+        }
+
+        .mc-option.correct .mc-letter {
+            background: var(--accent-teal);
+            border-color: var(--accent-teal);
+            color: white;
+        }
+
+        .mc-option.incorrect .mc-letter {
+            background: var(--accent-coral);
+            border-color: var(--accent-coral);
+            color: white;
+        }
+
+        .mc-text {
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-teal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .feedback.show {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .feedback.correct {
+            background: rgba(42, 157, 143, 0.1);
+            border: 1px solid var(--accent-teal);
+        }
+
+        .feedback.incorrect {
+            background: rgba(231, 111, 81, 0.1);
+            border: 1px solid var(--accent-coral);
+        }
+
+        .feedback-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .feedback-text {
+            flex: 1;
+        }
+
+        .feedback.correct .feedback-text {
+            color: var(--accent-teal);
+        }
+
+        .feedback.incorrect .feedback-text {
+            color: var(--accent-coral);
+        }
+
+        /* Example Sentence Display */
+        .example-display {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border-left: 4px solid var(--accent-teal);
+        }
+
+        .example-display .word {
+            background: var(--accent-gold);
+            color: var(--accent-navy);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .example-display .definition {
+            background: var(--accent-teal);
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Progress Stats */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        /* Technique Card */
+        .technique-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .technique-card:hover {
+            border-color: var(--accent-teal);
+            box-shadow: var(--shadow-md);
+        }
+
+        .technique-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .technique-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .technique-title .badge {
+            background: var(--gradient-coral);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
+        }
+
+        .technique-arrow {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .technique-card.expanded .technique-arrow {
+            transform: rotate(180deg);
+        }
+
+        .technique-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .technique-card.expanded .technique-content {
+            max-height: 2000px;
+        }
+
+        .technique-body {
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem 1rem;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .score-display {
+                display: none;
+            }
+
+            .main {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .category-nav {
+                padding: 0.75rem;
+            }
+
+            .category-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .exercise-card {
+                padding: 1.25rem;
+            }
+
+            .mc-option {
+                padding: 0.875rem 1rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <div class="logo-text">Vocab<span>Context</span></div>
+        </div>
+        <div class="header-right">
+            <div class="score-display">
+                <span class="icon">⭐</span>
+                <span id="totalScore">0</span> / <span id="totalQuestions">54</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <div class="knob"></div>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-label">Exercise R1</div>
+            <h1>Understanding Words <span>in Context</span></h1>
+            <p>Master nine powerful techniques for determining word meanings from context clues. Practice with 54 carefully crafted exercises.</p>
+        </section>
+
+        <!-- Category Navigation -->
+        <nav class="category-nav">
+            <button class="category-btn active" data-section="overview">Overview</button>
+            <button class="category-btn" data-section="be">Using "Be"</button>
+            <button class="category-btn" data-section="appositives">Appositives</button>
+            <button class="category-btn" data-section="punctuation">Punctuation</button>
+            <button class="category-btn" data-section="or">Using "Or"</button>
+            <button class="category-btn" data-section="examples">Examples</button>
+            <button class="category-btn" data-section="adjective">Adj. Clauses</button>
+            <button class="category-btn" data-section="referents">Referents</button>
+            <button class="category-btn" data-section="contrasts">Contrasts</button>
+            <button class="category-btn" data-section="other">Other Words</button>
+        </nav>
+
+        <!-- Overview Section -->
+        <section class="section active" id="overview">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <div>
+                    <h2 class="section-title">Nine Techniques to Master</h2>
+                    <p class="section-desc">Click each technique to learn and practice</p>
+                </div>
+            </div>
+
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="answeredCount">0</div>
+                    <div class="stat-label">Answered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracyRate">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">9</div>
+                    <div class="stat-label">Techniques</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('be')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        1. Using the Verb "Be"
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('appositives')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        2. Using Appositives
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('punctuation')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        3. Using Punctuation
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('or')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        4. Using the Word "Or"
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('examples')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        5. Using Examples
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('adjective')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        6. Using Adjective Clauses
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('referents')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        7. Using Referents
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('contrasts')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        8. Using Contrasts
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="technique-card" onclick="navigateToSection('other')">
+                <div class="technique-header">
+                    <div class="technique-title">
+                        9. Using Other Context Words
+                        <span class="badge">6 exercises</span>
+                    </div>
+                    <div class="technique-arrow">→</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Using "Be" -->
+        <section class="section" id="be">
+            <div class="section-header">
+                <div class="section-icon">1️⃣</div>
+                <div>
+                    <h2 class="section-title">Using the Verb "Be"</h2>
+                    <p class="section-desc">An object following "be" often defines the subject</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> When you see the structure "X is/are Y," the word Y frequently defines X. For example: "A <em>salmon</em> is a <em>fish</em>." The word "fish" defines salmon.</p>
+            </div>
+
+            <!-- Exercise 1 -->
+            <div class="exercise-card" id="ex1">
+                <div class="exercise-number">1</div>
+                <div class="exercise-text">
+                    <span class="highlight">Hypoxia</span> is an illness caused by a deficiency of oxygen in the tissues of the body.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "hypoxia":</label>
+                    <input type="text" class="answer-input" id="input1" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(1, 'an illness caused by a deficiency of oxygen in the tissues of the body', 'illness')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(1, 'an illness caused by a deficiency of oxygen in the tissues of the body')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-card" id="ex2">
+                <div class="exercise-number">2</div>
+                <div class="exercise-text">
+                    A <span class="highlight">porcupine</span> is a large climbing rodent that is covered with sharp spines for defense.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "porcupine":</label>
+                    <input type="text" class="answer-input" id="input2" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(2, 'a large climbing rodent that is covered with sharp spines for defense', 'rodent')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(2, 'a large climbing rodent that is covered with sharp spines for defense')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise-card" id="ex3">
+                <div class="exercise-number">3</div>
+                <div class="exercise-text">
+                    The <span class="highlight">atom</span> is the smallest part of a chemical element that can exist and still have the properties of the element.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "atom":</label>
+                    <input type="text" class="answer-input" id="input3" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(3, 'the smallest part of a chemical element that can exist and still have the properties of the element', 'smallest part')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(3, 'the smallest part of a chemical element that can exist and still have the properties of the element')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise-card" id="ex4">
+                <div class="exercise-number">4</div>
+                <div class="exercise-text">
+                    The Celtic religion centered on the worship of a pantheon of nature deities. Their religious ceremonies included animal sacrifices and various forms of magic. <span class="highlight">Druids</span> were the priests who led the people in this highly ritualistic worship.
+                </div>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 4)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">deities</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 4)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">ceremonies</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 4)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">sacrifices</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 4)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">priests</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(4, 'd', 'Correct! \"Druids were the priests\" uses the verb \"be\" to define Druids as priests.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <!-- Exercise 5 -->
+            <div class="exercise-card" id="ex5">
+                <div class="exercise-number">5</div>
+                <div class="exercise-text">
+                    Waste that has been made useful is said to have been recycled. Empty bottles can be returned and used again. Other things that can be recycled are paper, plastic, and metals. Besides the aesthetic value of recycling, there are many environmental reasons to do so.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Recycled material is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 5)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">strewn garbage</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 5)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">common waste materials</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 5)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">paper, glass, and coffee</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 5)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">reused waste</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(5, 'd', 'Correct! \"Waste that has been made useful\" = reused waste.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <!-- Exercise 6 -->
+            <div class="exercise-card" id="ex6">
+                <div class="exercise-number">6</div>
+                <div class="exercise-text">
+                    Both the Rocky Mountains in North America and the Swiss Alps in Europe have high peaks that challenge the most skilled of mountain climbers. As these climbers ascend the steep, rocky crevices, they may come across <span class="highlight">edelweiss</span>. Although edelweiss is the Swiss national flower, it is also found in the Rocky Mountains. It grows wild near areas with year-round snow and can be recognized by its small, white, star-shaped blossoms.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Edelweiss is a:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 6)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">crevice</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 6)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">flower</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 6)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">star</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 6)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">peak</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(6, 'b', 'Correct! \"edelweiss is the Swiss national flower\" directly tells us it is a flower.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+        </section>
+
+        <!-- Section 2: Using Appositives -->
+        <section class="section" id="appositives">
+            <div class="section-header">
+                <div class="section-icon coral">2️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Appositives</h2>
+                    <p class="section-desc">A noun phrase set off by commas that defines another noun</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> An appositive is a noun or noun phrase that follows another noun and is set off by commas. It defines the noun it follows. Test: Add "which is/are" — if grammatical, it's an appositive.</p>
+            </div>
+
+            <!-- Exercise 7 -->
+            <div class="exercise-card" id="ex7">
+                <div class="exercise-number">7</div>
+                <div class="exercise-text">
+                    <span class="highlight">Pacemakers</span>, small electrical devices that stimulate the heart muscle, have saved many lives.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "pacemakers":</label>
+                    <input type="text" class="answer-input" id="input7" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(7, 'small electrical devices that stimulate the heart muscle', 'electrical devices')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(7, 'small electrical devices that stimulate the heart muscle')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback7"></div>
+            </div>
+
+            <!-- Exercise 8 -->
+            <div class="exercise-card" id="ex8">
+                <div class="exercise-number">8</div>
+                <div class="exercise-text">
+                    Many residents of Hawaii used to believe that a volcano's flarings were tirades of their goddess, <span class="highlight">Pele</span>.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write what "Pele" refers to:</label>
+                    <input type="text" class="answer-input" id="input8" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(8, 'a goddess', 'goddess')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(8, 'a goddess (the Hawaiian goddess of volcanoes)')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback8"></div>
+            </div>
+
+            <!-- Exercise 9 -->
+            <div class="exercise-card" id="ex9">
+                <div class="exercise-number">9</div>
+                <div class="exercise-text">
+                    Studying <span class="highlight">supernovas</span>, the catastrophic explosions of dying stars, may give answers to questions of modern cosmology.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "supernovas":</label>
+                    <input type="text" class="answer-input" id="input9" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(9, 'the catastrophic explosions of dying stars', 'explosions')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(9, 'the catastrophic explosions of dying stars')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback9"></div>
+            </div>
+
+            <!-- Exercise 10 -->
+            <div class="exercise-card" id="ex10">
+                <div class="exercise-number">10</div>
+                <div class="exercise-text">
+                    Seventeenth-century attempts to preserve anatomical specimens brought about modern techniques of <span class="highlight">embalming</span>, the preservation of the body tissue after death by artificial chemical means. The most common agent used today is formaldehyde, which is infused to replace body fluids.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Embalming is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 10)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">death by a chemical means</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 10)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">the preservation of body tissue</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 10)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">a common agent related to formaldehyde</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 10)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">the replacement of body fluids</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(10, 'b', 'Correct! The appositive \"the preservation of the body tissue after death\" directly defines embalming.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback10"></div>
+            </div>
+
+            <!-- Exercise 11 -->
+            <div class="exercise-card" id="ex11">
+                <div class="exercise-number">11</div>
+                <div class="exercise-text">
+                    The grasslands of the world are inhabited by the magnificent and impressive <span class="highlight">ungulates</span>, the long-legged hoofed mammals, such as bison. The greatest varieties of ungulates are found on the African savanna, where the herds of gazelles and wildebeests in mass movement are a spectacular sight.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Ungulates are:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 11)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">grasslands</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 11)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">herds</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 11)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">African animals</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 11)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">hoofed mammals</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(11, 'd', 'Correct! The appositive \"the long-legged hoofed mammals\" defines ungulates.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback11"></div>
+            </div>
+
+            <!-- Exercise 12 -->
+            <div class="exercise-card" id="ex12">
+                <div class="exercise-number">12</div>
+                <div class="exercise-text">
+                    Samuel Morse spent twelve years perfecting his own version of André Ampère's idea for an electric telegraph. However, this inventor is best known for the <span class="highlight">Morse code</span>, a system of telegraphic signals composed of dots and dashes. The dot represents a very brief depression of the telegraph key.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Morse code is a system of telegraphic:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 12)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">signals</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 12)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">keys</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 12)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">dots</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 12)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">depression</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(12, 'a', 'Correct! The appositive \"a system of telegraphic signals\" tells us Morse code uses signals.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback12"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Using Punctuation -->
+        <section class="section" id="punctuation">
+            <div class="section-header">
+                <div class="section-icon navy">3️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Punctuation</h2>
+                    <p class="section-desc">Dashes, parentheses, and quotation marks set off definitions</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Punctuation marks like dashes (–), parentheses (), brackets [], and quotation marks can set off a word that defines another word.</p>
+            </div>
+
+            <!-- Exercise 13 -->
+            <div class="exercise-card" id="ex13">
+                <div class="exercise-number">13</div>
+                <div class="exercise-text">
+                    <span class="highlight">Long barrows</span> – Stone Age burial mounds made of earth or rubble – are widely distributed throughout northern Europe.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "long barrows":</label>
+                    <input type="text" class="answer-input" id="input13" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(13, 'Stone Age burial mounds made of earth or rubble', 'burial mounds')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(13, 'Stone Age burial mounds made of earth or rubble')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback13"></div>
+            </div>
+
+            <!-- Exercise 14 -->
+            <div class="exercise-card" id="ex14">
+                <div class="exercise-number">14</div>
+                <div class="exercise-text">
+                    If you are <span class="highlight">ectomorphic</span>, "the slender type," you are likely to be good at such sports as track, tennis, and basketball.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "ectomorphic":</label>
+                    <input type="text" class="answer-input" id="input14" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(14, 'the slender type', 'slender')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(14, 'the slender type')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback14"></div>
+            </div>
+
+            <!-- Exercise 15 -->
+            <div class="exercise-card" id="ex15">
+                <div class="exercise-number">15</div>
+                <div class="exercise-text">
+                    The <span class="highlight">occlusal</span> (biting) surfaces of the back teeth tend to be the most frequent sites for dental cavities.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "occlusal":</label>
+                    <input type="text" class="answer-input" id="input15" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(15, 'biting', 'biting')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(15, 'biting')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback15"></div>
+            </div>
+
+            <!-- Exercise 16 -->
+            <div class="exercise-card" id="ex16">
+                <div class="exercise-number">16</div>
+                <div class="exercise-text">
+                    At the age of 19, Galileo discovered <span class="highlight">isochronism</span> – the principle in which each oscillation of a pendulum takes the same time despite changes in amplitude.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Isochronism is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 16)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">a principle</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 16)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">an oscillation</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 16)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">a pendulum</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 16)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">an amplitude</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(16, 'a', 'Correct! The text after the dash says \"the principle in which...\"')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback16"></div>
+            </div>
+
+            <!-- Exercise 17 -->
+            <div class="exercise-card" id="ex17">
+                <div class="exercise-number">17</div>
+                <div class="exercise-text">
+                    A composer indicates to a musician how a musical passage is to be played through the use of dynamic markings. The symbol for soft is <em>p</em>, whereas the one for loud is <em>f</em>. The <span class="highlight">intensity</span> – loudness or softness – depends on the extent or amplitude of the vibrations made by the particular instrument being played.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Intensity is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 17)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">dynamic markings</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 17)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">the symbol for soft and loud</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 17)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">the extent of the vibrations</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 17)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">loudness or softness</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(17, 'd', 'Correct! The dashes set off \"loudness or softness\" as the definition of intensity.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback17"></div>
+            </div>
+
+            <!-- Exercise 18 -->
+            <div class="exercise-card" id="ex18">
+                <div class="exercise-number">18</div>
+                <div class="exercise-text">
+                    <span class="highlight">Oral history</span>, the use of the tape recorder to capture memories of the past in private interviews, has become increasingly popular among professional historians. Studs Terkel is the best known of America's historians to use this method for recording historical events.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Oral history is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 18)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">private interviews</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 18)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">the recording of people's memories</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 18)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">experiences during important events</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 18)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">the history of tape recording</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(18, 'b', 'Correct! The appositive describes using tape recorders to capture memories.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback18"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Using "Or" -->
+        <section class="section" id="or">
+            <div class="section-header">
+                <div class="section-icon">4️⃣</div>
+                <div>
+                    <h2 class="section-title">Using the Word "Or"</h2>
+                    <p class="section-desc">A synonym often follows the word "or"</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> When you see "X, or Y," the word Y is usually a synonym or explanation of X. Example: "The husky, or <em>sled dog</em>, is hardy." Sled dog defines husky.</p>
+            </div>
+
+            <!-- Exercise 19 -->
+            <div class="exercise-card" id="ex19">
+                <div class="exercise-number">19</div>
+                <div class="exercise-text">
+                    <span class="highlight">Altitude</span>, or the height above sea level, is a factor that determines climate.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "altitude":</label>
+                    <input type="text" class="answer-input" id="input19" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(19, 'the height above sea level', 'height')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(19, 'the height above sea level')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback19"></div>
+            </div>
+
+            <!-- Exercise 20 -->
+            <div class="exercise-card" id="ex20">
+                <div class="exercise-number">20</div>
+                <div class="exercise-text">
+                    <span class="highlight">Osteoblasts</span>, or cells responsible for the formation of new bone, tend to be concentrated on bone surfaces.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "osteoblasts":</label>
+                    <input type="text" class="answer-input" id="input20" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(20, 'cells responsible for the formation of new bone', 'cells')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(20, 'cells responsible for the formation of new bone')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback20"></div>
+            </div>
+
+            <!-- Exercise 21 -->
+            <div class="exercise-card" id="ex21">
+                <div class="exercise-number">21</div>
+                <div class="exercise-text">
+                    In seagoing vessels, <span class="highlight">bulkheads</span>, or internal walls, form watertight compartments and strengthen the overall structure.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "bulkheads":</label>
+                    <input type="text" class="answer-input" id="input21" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(21, 'internal walls', 'walls')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(21, 'internal walls')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback21"></div>
+            </div>
+
+            <!-- Exercise 22 -->
+            <div class="exercise-card" id="ex22">
+                <div class="exercise-number">22</div>
+                <div class="exercise-text">
+                    According to many psychologists, <span class="highlight">phobias</span>, or irrational fears, represent or are symbolic of repressed anxiety. They are usually persistent, illogical, and intense. The most useful treatment has been behavior-modification therapy.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A phobia is a:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 22)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">psychologist</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 22)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">fear</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 22)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">symbol</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 22)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">treatment</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(22, 'b', 'Correct! \"phobias, or irrational fears\" — the word after \"or\" defines phobia as a type of fear.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback22"></div>
+            </div>
+
+            <!-- Exercise 23 -->
+            <div class="exercise-card" id="ex23">
+                <div class="exercise-number">23</div>
+                <div class="exercise-text">
+                    Honeybees live in colonies of many thousand members. A typical colony has a queen that lays eggs; fertile males, or <span class="highlight">drones</span>; and sexually undeveloped females called workers. The workers care for the queen and larvae, gather nectar, make and store honey, and protect the hive.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A drone is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 23)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">an egg</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 23)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">a male bee</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 23)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">an undeveloped female</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 23)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">a worker</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(23, 'b', 'Correct! \"fertile males, or drones\" tells us drones are male bees.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback23"></div>
+            </div>
+
+            <!-- Exercise 24 -->
+            <div class="exercise-card" id="ex24">
+                <div class="exercise-number">24</div>
+                <div class="exercise-text">
+                    The nervous system of an insect is not a simple electrical circuit. When a signal gets to one end of a nerve cell, the cell sprays various molecules out for the next cell to pick up. The central nervous system of grasshoppers, fruit flies, and other insects includes both the brain and a chain of simpler segmental <span class="highlight">ganglia</span>, or groups of nerve cells.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Ganglia are:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 24)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">nervous systems</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 24)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">electrical circuits</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 24)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">groups of nerve cells</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 24)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">the molecules the cells send out</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(24, 'c', 'Correct! \"ganglia, or groups of nerve cells\" — the definition follows \"or\".')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback24"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: Using Examples -->
+        <section class="section" id="examples">
+            <div class="section-header">
+                <div class="section-icon coral">5️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Examples</h2>
+                    <p class="section-desc">Signal words: such as, like, for example, for instance</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Examples can define a category. "Percussion instruments, such as drums, cymbals, and tambourines" — the examples tell us percussion instruments are things you hit. Sometimes the example is defined by its category.</p>
+            </div>
+
+            <!-- Exercise 25 -->
+            <div class="exercise-card" id="ex25">
+                <div class="exercise-number">25</div>
+                <div class="exercise-text">
+                    Large fish such as <span class="highlight">groupers</span> and <span class="highlight">moray eels</span> recognize the wrasse as a friend that will help them.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>What are groupers and moray eels?</label>
+                    <input type="text" class="answer-input" id="input25" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(25, 'large fish', 'fish')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(25, 'large fish')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback25"></div>
+            </div>
+
+            <!-- Exercise 26 -->
+            <div class="exercise-card" id="ex26">
+                <div class="exercise-number">26</div>
+                <div class="exercise-text">
+                    <span class="highlight">Creatures</span> such as the camel and the penguin are so highly specialized that they can only live in certain areas of the world.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on the examples, what are camels and penguins?</label>
+                    <input type="text" class="answer-input" id="input26" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(26, 'creatures', 'creature')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(26, 'creatures (specialized animals)')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback26"></div>
+            </div>
+
+            <!-- Exercise 27 -->
+            <div class="exercise-card" id="ex27">
+                <div class="exercise-number">27</div>
+                <div class="exercise-text">
+                    The sand absorbs enough moisture to support drought-resistant plants such as <span class="highlight">mesquite</span>, as well as several species of grasses.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>What is mesquite?</label>
+                    <input type="text" class="answer-input" id="input27" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(27, 'a drought-resistant plant', 'plant')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(27, 'a drought-resistant plant')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback27"></div>
+            </div>
+
+            <!-- Exercise 28 -->
+            <div class="exercise-card" id="ex28">
+                <div class="exercise-number">28</div>
+                <div class="exercise-text">
+                    Much can be done to halt the process of <span class="highlight">desertification</span>. For example, an asphalt-like petroleum can be sprayed onto sand dunes, and seeds of trees and shrubs can then be planted. The oil stabilizes the sand and retains moisture, allowing vegetation to become established where the desert had previously taken over.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Desertification is the:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 28)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">spraying of oil onto sand dunes</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 28)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">planting of trees and shrubs</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 28)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">vegetation becoming established</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 28)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">desert taking over a fertile area</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(28, 'd', 'Correct! The context tells us desertification is when \"the desert had previously taken over.\"')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback28"></div>
+            </div>
+
+            <!-- Exercise 29 -->
+            <div class="exercise-card" id="ex29">
+                <div class="exercise-number">29</div>
+                <div class="exercise-text">
+                    Of all the electronic devices that engineers have produced, the computer has had the greatest impact on society. At the heart of every computer, there are microchips. Microchips consist of large collections of tiny devices like the <span class="highlight">diode</span> and <span class="highlight">transistor</span>, connected on a single piece ("chip") of silicon.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Diodes and transistors are:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 29)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">collections of computers</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 29)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">microelectronic devices</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 29)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">silicon pieces</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 29)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">computer engineers</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(29, 'b', 'Correct! They are examples of \"tiny devices\" in microchips — microelectronic devices.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback29"></div>
+            </div>
+
+            <!-- Exercise 30 -->
+            <div class="exercise-card" id="ex30">
+                <div class="exercise-number">30</div>
+                <div class="exercise-text">
+                    How complicated the preparations for a camping trip are depends on the duration of the trip as well as the isolation of the area. For outdoor enthusiasts who want to get far from civilization, choosing camping <span class="highlight">paraphernalia</span> such as tents, sleeping bags, cooking implements, and other supplies should be done with care.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Paraphernalia is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 30)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">equipment</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 30)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">food supplies</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 30)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">sleeping bags</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 30)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">campsites</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(30, 'a', 'Correct! The examples (tents, sleeping bags, etc.) show that paraphernalia means equipment/supplies.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback30"></div>
+            </div>
+        </section>
+
+        <!-- Section 6: Using Adjective Clauses -->
+        <section class="section" id="adjective">
+            <div class="section-header">
+                <div class="section-icon navy">6️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Adjective Clauses</h2>
+                    <p class="section-desc">Introduced by: that, which, who, whom, when, where</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Adjective clauses starting with "which is," "who are," etc. often define the word they modify. Example: "Airships, <em>which are cigar-shaped steerable balloons</em>, can be used for many purposes."</p>
+            </div>
+
+            <!-- Exercise 31 -->
+            <div class="exercise-card" id="ex31">
+                <div class="exercise-number">31</div>
+                <div class="exercise-text">
+                    Recent tests show that <span class="highlight">silver sulfadiazine</span>, which is a compound used in the treatment of burns, can cure the most serious types of African sleeping sickness.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "silver sulfadiazine":</label>
+                    <input type="text" class="answer-input" id="input31" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(31, 'a compound used in the treatment of burns', 'compound')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(31, 'a compound used in the treatment of burns')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback31"></div>
+            </div>
+
+            <!-- Exercise 32 -->
+            <div class="exercise-card" id="ex32">
+                <div class="exercise-number">32</div>
+                <div class="exercise-text">
+                    <span class="highlight">Melody</span>, which is the succession of sounds, takes on new interest when fit into a rhythmic pattern.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the definition of "melody":</label>
+                    <input type="text" class="answer-input" id="input32" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(32, 'the succession of sounds', 'succession')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(32, 'the succession of sounds')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback32"></div>
+            </div>
+
+            <!-- Exercise 33 -->
+            <div class="exercise-card" id="ex33">
+                <div class="exercise-number">33</div>
+                <div class="exercise-text">
+                    The <em>O</em> at the beginning of many Irish names comes from the Gaelic word <span class="highlight">ua</span>, which means "descended from."
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Write the meaning of "ua":</label>
+                    <input type="text" class="answer-input" id="input33" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(33, 'descended from', 'descended')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(33, 'descended from')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback33"></div>
+            </div>
+
+            <!-- Exercise 34 -->
+            <div class="exercise-card" id="ex34">
+                <div class="exercise-number">34</div>
+                <div class="exercise-text">
+                    The Pueblo Indians are those who dwell in pueblos, a name derived from the Spanish word for village. The pueblo is usually built against the face of a cliff and generally consists of connected houses rising in a series of receding terraces. The <span class="highlight">kiva</span>, where Pueblo Indians hold their secret ceremonies, is entered by an opening in the roof.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A kiva is a:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 34)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">patio</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 34)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">ceremonial room</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 34)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">series of terraces</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 34)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">Pueblo Indian village</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(34, 'b', 'Correct! The adjective clause \"where Pueblo Indians hold their secret ceremonies\" tells us it is a ceremonial room.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback34"></div>
+            </div>
+
+            <!-- Exercise 35 -->
+            <div class="exercise-card" id="ex35">
+                <div class="exercise-number">35</div>
+                <div class="exercise-text">
+                    The coyote resembles a medium-sized dog with a pointed face, thick fur, and a black-tipped, bushy tail. Although its main diet consists of rabbits and other rodents, it is considered dangerous to livestock. In recent years, <span class="highlight">nonlethal techniques</span>, those that do not kill coyotes, have been developed to protect sheep and other livestock while allowing the coyote to remain in the wild.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Nonlethal techniques are those that:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 35)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">are dangerous to livestock</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 35)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">injure thousands of coyotes yearly</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 35)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">allow livestock to live in the wild</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 35)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">are not deadly to wild animals</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(35, 'd', 'Correct! \"those that do not kill coyotes\" = not deadly to wild animals.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback35"></div>
+            </div>
+
+            <!-- Exercise 36 -->
+            <div class="exercise-card" id="ex36">
+                <div class="exercise-number">36</div>
+                <div class="exercise-text">
+                    The phenomenon of a <span class="highlight">mirage</span>, which is an atmospheric optical illusion in which an observer sees a nonexistent body of water, can be explained by two facts. First, light rays are bent in passing between media of differing densities.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A mirage is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 36)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">an illusion</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 36)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">a body of water</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 36)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">a medium acting as a mirror</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 36)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">the boundary between two media</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(36, 'a', 'Correct! The adjective clause defines mirage as \"an atmospheric optical illusion.\"')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback36"></div>
+            </div>
+        </section>
+
+        <!-- Section 7: Using Referents -->
+        <section class="section" id="referents">
+            <div class="section-header">
+                <div class="section-icon">7️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Referents</h2>
+                    <p class="section-desc">Words that refer back to other words in the passage</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Referents like "this," "these," "such," or "this [noun]" refer back to something mentioned earlier. Example: "ERS-1... this <em>satellite</em>" tells us ERS-1 is a satellite.</p>
+            </div>
+
+            <!-- Exercise 37 -->
+            <div class="exercise-card" id="ex37">
+                <div class="exercise-number">37</div>
+                <div class="exercise-text">
+                    An agricultural concern is the growing number of <span class="highlight">boll weevils</span>. An infestation of these insects is capable of destroying a cotton crop overnight.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>What are boll weevils?</label>
+                    <input type="text" class="answer-input" id="input37" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(37, 'insects', 'insect')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(37, 'insects (that destroy cotton crops)')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback37"></div>
+            </div>
+
+            <!-- Exercise 38 -->
+            <div class="exercise-card" id="ex38">
+                <div class="exercise-number">38</div>
+                <div class="exercise-text">
+                    The analysis of carbon and nitrogen isotopes can be used to identify the skeletal remains of <span class="highlight">carnivores</span>. Because they are higher up the food chain, these meat-eating animals have larger proportions of heavy isotopes in their bone remains.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>What are carnivores?</label>
+                    <input type="text" class="answer-input" id="input38" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(38, 'meat-eating animals', 'meat')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(38, 'meat-eating animals')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback38"></div>
+            </div>
+
+            <!-- Exercise 39 -->
+            <div class="exercise-card" id="ex39">
+                <div class="exercise-number">39</div>
+                <div class="exercise-text">
+                    The perfection of the <span class="highlight">chronometer</span> by John Harrison was a lifesaving development for sailors. This marine timekeeping device allowed accurate computation of longitude during long sea voyages.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>What is a chronometer?</label>
+                    <input type="text" class="answer-input" id="input39" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(39, 'a marine timekeeping device', 'timekeeping')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(39, 'a marine timekeeping device')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback39"></div>
+            </div>
+
+            <!-- Exercise 40 -->
+            <div class="exercise-card" id="ex40">
+                <div class="exercise-number">40</div>
+                <div class="exercise-text">
+                    Important officials visiting President Theodore Roosevelt were surprised by his <span class="highlight">menagerie</span> of pets. No previous president had filled the White House with such a variety of animals.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A menagerie is a varied group of:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 40)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">officials</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 40)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">presidents</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 40)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">animals</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 40)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">staff members</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(40, 'c', 'Correct! \"such a variety of animals\" refers back to \"menagerie of pets.\"')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback40"></div>
+            </div>
+
+            <!-- Exercise 41 -->
+            <div class="exercise-card" id="ex41">
+                <div class="exercise-number">41</div>
+                <div class="exercise-text">
+                    At least 50 different weed species fight off competitors by emitting <span class="highlight">toxins</span> from their roots, leaves, or seeds. These poisons do their work in a variety of ways, such as inhibiting germination of seeds and destroying photosynthesis abilities.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Toxins are:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 41)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">roots</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 41)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">leaves</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 41)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">seeds</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 41)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">poisons</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(41, 'd', 'Correct! \"These poisons\" refers back to \"toxins.\"')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback41"></div>
+            </div>
+
+            <!-- Exercise 42 -->
+            <div class="exercise-card" id="ex42">
+                <div class="exercise-number">42</div>
+                <div class="exercise-text">
+                    The English <span class="highlight">longbowmen</span> did not draw their bows but bent them by leaning on them with one arm and the upper part of their body. This method utilized the strength of the body instead of just the arm and gave the archers endurance to use the longbow for extended periods.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A longbowman is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 42)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">an archer</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 42)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">a bowing technique</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 42)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">a method for utilizing the strength of the body</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 42)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">a way to increase endurance</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(42, 'a', 'Correct! \"the archers\" refers back to \"longbowmen,\" telling us they are archers.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback42"></div>
+            </div>
+        </section>
+
+        <!-- Section 8: Using Contrasts -->
+        <section class="section" id="contrasts">
+            <div class="section-header">
+                <div class="section-icon coral">8️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Contrasts</h2>
+                    <p class="section-desc">Signal words: but, however, unlike, whereas, instead, despite</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Contrast words show opposites. "The brief scenes... whereas the longer scenes..." tells us brief = short (opposite of longer).</p>
+            </div>
+
+            <!-- Exercise 43 -->
+            <div class="exercise-card" id="ex43">
+                <div class="exercise-number">43</div>
+                <div class="exercise-text">
+                    The bite of a garter snake, unlike that of the deadly cobra, is <span class="highlight">benign</span>.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on the contrast with "deadly," what does "benign" mean?</label>
+                    <input type="text" class="answer-input" id="input43" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(43, 'harmless', 'harmless')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(43, 'harmless / not deadly / not dangerous')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback43"></div>
+            </div>
+
+            <!-- Exercise 44 -->
+            <div class="exercise-card" id="ex44">
+                <div class="exercise-number">44</div>
+                <div class="exercise-text">
+                    The bluebonnet, the Texas state flower, <span class="highlight">thrives</span> in dry, poor soil but struggles in overly wet conditions.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on the contrast with "struggles," what does "thrives" mean?</label>
+                    <input type="text" class="answer-input" id="input44" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(44, 'grows well', 'grows')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(44, 'grows well / flourishes / does well')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback44"></div>
+            </div>
+
+            <!-- Exercise 45 -->
+            <div class="exercise-card" id="ex45">
+                <div class="exercise-number">45</div>
+                <div class="exercise-text">
+                    In contrast to some fluids like water, which has relatively low resistance to motion, honey is highly <span class="highlight">viscous</span>.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on the contrast with "low resistance," what does "viscous" mean?</label>
+                    <input type="text" class="answer-input" id="input45" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(45, 'thick', 'thick')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(45, 'thick / having high resistance to motion')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback45"></div>
+            </div>
+
+            <!-- Exercise 46 -->
+            <div class="exercise-card" id="ex46">
+                <div class="exercise-number">46</div>
+                <div class="exercise-text">
+                    A unified field theory is one in which two forces, seemingly very different from each other, are shown to be basically <span class="highlight">identical</span>. According to such a theory, unification will take place at various stages as the energy and temperature increase.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Identical is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 46)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">different</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 46)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">unified</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 46)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">equal</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 46)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">level</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(46, 'c', 'Correct! \"Identical\" is contrasted with \"different\" — identical means the same/equal.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback46"></div>
+            </div>
+
+            <!-- Exercise 47 -->
+            <div class="exercise-card" id="ex47">
+                <div class="exercise-number">47</div>
+                <div class="exercise-text">
+                    The <span class="highlight">campanile</span> is chiefly a medieval form of Italian architecture. Built in connection with a church or town hall, it served as a belfry, watchtower, and sometimes a civil monument. Unlike other bell towers that are attached to buildings, the campanile generally stands as a detached unit.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A campanile is a:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 47)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">church</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 47)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">town hall</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 47)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">tower</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 47)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">unit</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(47, 'c', 'Correct! The contrast \"Unlike other bell towers\" tells us a campanile is a type of tower.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback47"></div>
+            </div>
+
+            <!-- Exercise 48 -->
+            <div class="exercise-card" id="ex48">
+                <div class="exercise-number">48</div>
+                <div class="exercise-text">
+                    While the methods used at other learning institutions are based on the theory that children need a teacher, the Montessori method is based on the theory that a child will learn naturally if placed in an environment rich in learning materials. Children following this method are <span class="highlight">autodidactic</span>, and only when a child needs help does the teacher step in.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Autodidactic is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 48)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">playful</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 48)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">self-taught</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 48)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">able to learn</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 48)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">dependent on teachers</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(48, 'b', 'Correct! The contrast with \"need a teacher\" and \"learn naturally\" suggests autodidactic = self-taught.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback48"></div>
+            </div>
+        </section>
+
+        <!-- Section 9: Using Other Words -->
+        <section class="section" id="other">
+            <div class="section-header">
+                <div class="section-icon navy">9️⃣</div>
+                <div>
+                    <h2 class="section-title">Using Other Context Words</h2>
+                    <p class="section-desc">General meaning clues from surrounding words</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Technique:</strong> Sometimes other words in the sentence give general meaning clues. "To sip the <em>nectar</em> with its long tongue, the bee must dive into the flower" — the actions suggest nectar is something bees collect from flowers.</p>
+            </div>
+
+            <!-- Exercise 49 -->
+            <div class="exercise-card" id="ex49">
+                <div class="exercise-number">49</div>
+                <div class="exercise-text">
+                    The bright purple <span class="highlight">gentian</span> grows wild in Colorado and blooms in late summer.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on "grows," "blooms," and "bright purple," what is a gentian?</label>
+                    <input type="text" class="answer-input" id="input49" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(49, 'a flower', 'flower')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(49, 'a flower / a plant')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback49"></div>
+            </div>
+
+            <!-- Exercise 50 -->
+            <div class="exercise-card" id="ex50">
+                <div class="exercise-number">50</div>
+                <div class="exercise-text">
+                    While blowing air into the leather bag, a bagpipe player produces melodies by fingering the <span class="highlight">chanter</span>.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on "fingering" and "produces melodies," what is a chanter?</label>
+                    <input type="text" class="answer-input" id="input50" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(50, 'a part of a bagpipe', 'part')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(50, 'a part of a bagpipe (the pipe with finger holes for playing melodies)')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback50"></div>
+            </div>
+
+            <!-- Exercise 51 -->
+            <div class="exercise-card" id="ex51">
+                <div class="exercise-number">51</div>
+                <div class="exercise-text">
+                    Unfortunately, the modified potato plant's hairs kill useful insects, but this problem can be <span class="highlight">alleviated</span> by controlling the amount of hair.
+                </div>
+                <div class="answer-input-wrapper">
+                    <label>Based on "problem" and "controlling," what does "alleviated" mean?</label>
+                    <input type="text" class="answer-input" id="input51" placeholder="Type your answer...">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkWrittenAnswer(51, 'reduced', 'reduce')">Check Answer</button>
+                    <button class="btn btn-secondary" onclick="showAnswer(51, 'reduced / lessened / made less severe')">Show Answer</button>
+                </div>
+                <div class="feedback" id="feedback51"></div>
+            </div>
+
+            <!-- Exercise 52 -->
+            <div class="exercise-card" id="ex52">
+                <div class="exercise-number">52</div>
+                <div class="exercise-text">
+                    The much larger <span class="highlight">hull</span> of the multidecked round ship allowed it to carry more supplies, more men, more guns, and more sails, all of which were necessary for long voyages of commerce and discovery.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">A hull is a:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 52)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">storage place</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 52)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">deck</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 52)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">kind of sail</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 52)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">type of commerce</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(52, 'a', 'Correct! The hull \"allowed it to carry more supplies, men, guns\" — it is the body/storage area of the ship.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback52"></div>
+            </div>
+
+            <!-- Exercise 53 -->
+            <div class="exercise-card" id="ex53">
+                <div class="exercise-number">53</div>
+                <div class="exercise-text">
+                    In the third century BCE, Ctesibius, the Greek engineer and theorist, first exercised his <span class="highlight">inventive</span> talents by making an adjustable mirror and then creating ingenious toys that could move under their own power.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Inventive is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 53)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">regional</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 53)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">creative</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 53)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">flexible</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 53)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">effective</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(53, 'b', 'Correct! \"Making\" and \"creating ingenious toys\" suggest inventive = creative.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback53"></div>
+            </div>
+
+            <!-- Exercise 54 -->
+            <div class="exercise-card" id="ex54">
+                <div class="exercise-number">54</div>
+                <div class="exercise-text">
+                    Vitamin D is called the sunshine vitamin because it is absorbed through bare skin. The body uses it to form strong bones, and therefore, it is essential for growing children. People who are not exposed to the sun can become <span class="highlight">deficient</span> in vitamin D and may develop the bone disease rickets.
+                </div>
+                <p style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">Deficient is:</p>
+                <div class="mc-options">
+                    <div class="mc-option" onclick="selectMC(this, 54)" data-answer="a">
+                        <span class="mc-letter">A</span>
+                        <span class="mc-text">overexposed</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 54)" data-answer="b">
+                        <span class="mc-letter">B</span>
+                        <span class="mc-text">infected</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 54)" data-answer="c">
+                        <span class="mc-letter">C</span>
+                        <span class="mc-text">lacking</span>
+                    </div>
+                    <div class="mc-option" onclick="selectMC(this, 54)" data-answer="d">
+                        <span class="mc-letter">D</span>
+                        <span class="mc-text">improved</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkMC(54, 'c', 'Correct! \"Not exposed to the sun\" leads to being \"deficient\" = lacking vitamin D.')">Check Answer</button>
+                </div>
+                <div class="feedback" id="feedback54"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">📚 VocabContext Practice</div>
+        <p>Master vocabulary through context • Exercise R1</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        const savedTheme = localStorage.getItem('vocabTheme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('vocabTheme', newTheme);
+        });
+
+        // Navigation
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const sections = document.querySelectorAll('.section');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sectionId = btn.getAttribute('data-section');
+                
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        function navigateToSection(sectionId) {
+            categoryBtns.forEach(b => {
+                b.classList.remove('active');
+                if (b.getAttribute('data-section') === sectionId) {
+                    b.classList.add('active');
+                }
+            });
+            
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Score tracking
+        let answered = new Set();
+        let correct = new Set();
+
+        function updateStats() {
+            document.getElementById('answeredCount').textContent = answered.size;
+            document.getElementById('correctCount').textContent = correct.size;
+            document.getElementById('totalScore').textContent = correct.size;
+            
+            const accuracy = answered.size > 0 ? Math.round((correct.size / answered.size) * 100) : 0;
+            document.getElementById('accuracyRate').textContent = accuracy + '%';
+        }
+
+        // Multiple Choice
+        let selectedMC = {};
+
+        function selectMC(option, questionNum) {
+            if (answered.has(questionNum)) return;
+            
+            const card = option.closest('.exercise-card');
+            card.querySelectorAll('.mc-option').forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            selectedMC[questionNum] = option.getAttribute('data-answer');
+        }
+
+        function checkMC(questionNum, correctAnswer, explanation) {
+            if (answered.has(questionNum)) return;
+            if (!selectedMC[questionNum]) {
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            answered.add(questionNum);
+            const card = document.getElementById('ex' + questionNum);
+            const feedback = document.getElementById('feedback' + questionNum);
+            const options = card.querySelectorAll('.mc-option');
+            
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                if (opt.getAttribute('data-answer') === correctAnswer) {
+                    opt.classList.add('correct');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            const isCorrect = selectedMC[questionNum] === correctAnswer;
+            if (isCorrect) correct.add(questionNum);
+            
+            feedback.innerHTML = `
+                <span class="feedback-icon">${isCorrect ? '✅' : '❌'}</span>
+                <span class="feedback-text">${explanation}</span>
+            `;
+            feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+            
+            updateStats();
+        }
+
+        // Written Answers
+        function checkWrittenAnswer(questionNum, fullAnswer, keyWord) {
+            if (answered.has(questionNum)) return;
+            
+            const input = document.getElementById('input' + questionNum);
+            const feedback = document.getElementById('feedback' + questionNum);
+            const userAnswer = input.value.trim().toLowerCase();
+            
+            if (!userAnswer) {
+                alert('Please type an answer first!');
+                return;
+            }
+            
+            answered.add(questionNum);
+            const isCorrect = userAnswer.includes(keyWord.toLowerCase()) || 
+                              fullAnswer.toLowerCase().includes(userAnswer);
+            
+            if (isCorrect) correct.add(questionNum);
+            
+            input.classList.add(isCorrect ? 'correct' : 'incorrect');
+            input.disabled = true;
+            
+            feedback.innerHTML = `
+                <span class="feedback-icon">${isCorrect ? '✅' : '❌'}</span>
+                <span class="feedback-text">${isCorrect ? 'Correct!' : 'The answer is: ' + fullAnswer}</span>
+            `;
+            feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'incorrect');
+            
+            updateStats();
+        }
+
+        function showAnswer(questionNum, answer) {
+            if (answered.has(questionNum)) return;
+            
+            answered.add(questionNum);
+            const input = document.getElementById('input' + questionNum);
+            const feedback = document.getElementById('feedback' + questionNum);
+            
+            input.value = answer;
+            input.disabled = true;
+            
+            feedback.innerHTML = `
+                <span class="feedback-icon">💡</span>
+                <span class="feedback-text">Answer revealed: ${answer}</span>
+            `;
+            feedback.className = 'feedback show correct';
+            
+            updateStats();
+        }
+    </script>
+</body>
+</html>
